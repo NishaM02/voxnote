@@ -1,22 +1,11 @@
-
 const { Pool } = require("pg");
 require("dotenv").config();
 
-console.log("Database configuration:", {
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  passwordLoaded: Boolean(process.env.DB_PASSWORD),
-  passwordLength: process.env.DB_PASSWORD?.length,
-});
-
 const pool = new Pool({
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
+  connectionString: process.env.DATABASE_URL,
+  ssl: {
+    rejectUnauthorized: true,
+  },
 });
 
 pool.on("connect", () => {
@@ -24,7 +13,7 @@ pool.on("connect", () => {
 });
 
 pool.on("error", (err) => {
-  console.error("Unexpected database error:", err);
+  console.error("Database error:", err.message);
 });
 
 module.exports = pool;
