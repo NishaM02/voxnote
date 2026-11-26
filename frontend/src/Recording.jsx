@@ -8,8 +8,9 @@ import {
 } from "lucide-react";
 import "./Recording.css";
 
-const API_URL = "http://localhost:5000";
-const WS_URL = "ws://localhost:5000/live-transcription";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const WS_URL = API_URL.replace(/^http/, "ws") + "/live-transcription";
 
 function Recording({ onClose }) {
   const [isRecording, setIsRecording] = useState(false);

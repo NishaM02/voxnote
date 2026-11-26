@@ -20,7 +20,7 @@ import {
 import "./App.css";
 import Recording from "./Recording";
 
-const API_URL = "http://localhost:5000/api/transcriptions";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:5000"}/api/transcriptions`;
 
 function App() {
   const [transcriptions, setTranscriptions] = useState([]);
